@@ -1241,10 +1241,97 @@ footer.site-footer {
 .modal-foot h3 { font-size: clamp(15px, 1.5vw, 19px); font-weight: 800; line-height: 1.4; }
 body.modal-open { overflow: hidden; }
 
+/* ============ Motion: hero entrance, live timeline, spectrum, reveal ============ */
+@keyframes heroIn {
+  0% { opacity: 0; transform: translateY(26px); filter: blur(10px); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+.js .hero-anim { animation: heroIn 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) backwards; }
+
+/* Hero background aura breathing */
+@keyframes auraCyan {
+  0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.75; }
+  50% { transform: scale(1.14) translate(2%, 3%); opacity: 1; }
+}
+@keyframes auraCoral {
+  0%, 100% { transform: scale(1.05) translate(0, 0); opacity: 0.7; }
+  50% { transform: scale(0.92) translate(-2%, 2%); opacity: 1; }
+}
+.hero::before { animation: auraCyan 14s ease-in-out infinite; }
+.hero::after { animation: auraCoral 17s ease-in-out infinite; }
+
+/* Ken Burns slow zoom on the featured showcase */
+@keyframes kenBurns {
+  0% { scale: 1.01; translate: 0 0; }
+  100% { scale: 1.1; translate: -1.2% -1%; }
+}
+.show-main img { animation: kenBurns 20s ease-in-out infinite alternate; transform-origin: center; }
+
+/* Gentle pulse ring around the main play button */
+.play-circle.lg::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+  animation: ringPulse 2.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+@keyframes ringPulse {
+  0% { transform: scale(1); opacity: 0.75; }
+  70%, 100% { transform: scale(1.95); opacity: 0; }
+}
+
+/* Live timeline: playhead + counting timecode */
+.timeline-strip { position: relative; }
+.timeline-code b { font-weight: inherit; color: var(--accent); font-variant-numeric: tabular-nums; }
+.playhead {
+  position: absolute;
+  top: 0;
+  bottom: 18px;
+  left: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(255, 92, 135, 0.15), var(--accent-2));
+  box-shadow: 0 0 12px rgba(255, 92, 135, 0.75);
+  pointer-events: none;
+  will-change: transform;
+  z-index: 2;
+}
+.playhead::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px var(--accent-2);
+}
+
+/* Audio spectrum bars dancing to the beat */
+.spectrum-strip i { animation: specDance 0.9s ease-in-out infinite alternate; }
+@keyframes specDance {
+  0% { transform: scaleY(0.22); }
+  100% { transform: scaleY(1); }
+}
+
+/* Scroll reveal (hidden state only when JS is running; removed after reveal) */
+.js .reveal {
+  transition: opacity 0.75s cubic-bezier(0.2, 0.7, 0.2, 1), translate 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .reveal:not(.in) { opacity: 0; translate: 0 28px; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js .hero-anim { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .js .reveal, .js .reveal:not(.in) { opacity: 1 !important; translate: none !important; }
+  .playhead { display: none; }
 }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -1274,19 +1361,19 @@ body.modal-open { overflow: hidden; }
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-copy">
-          <div class="status-pill">
+          <div class="status-pill hero-anim" style="--d: 0.05s">
             <span class="status-dot"></span>
             <span>ご依頼受付中 ・ 初めての方も大歓迎</span>
           </div>
-          <h1>楽曲の世界観が伝わる<br><span>歌ってみた・MV制作</span></h1>
-          <p class="hero-lead">
+          <h1 class="hero-anim" style="--d: 0.16s">楽曲の世界観が伝わる<br><span>歌ってみた・MV制作</span></h1>
+          <p class="hero-lead hero-anim" style="--d: 0.3s">
             1〜2枚のイラストからでも、楽曲や歌声の魅力を引き立てるMVを制作します。「初めてで流れが分からない」「まずは見積もりだけ」というご相談も大歓迎です。下のサムネイルから実際の作品をその場で再生できます。
           </p>
-          <div class="hero-actions">
+          <div class="hero-actions hero-anim" style="--d: 0.42s">
             <a class="btn btn-primary" href="https://x.com/Laacamo" target="_blank" rel="noopener">X（@Laacamo）で相談する</a>
             <a class="btn btn-secondary" href="#works">制作実績を見る ↓</a>
           </div>
-          <div class="hero-tags" aria-label="対応内容">
+          <div class="hero-tags hero-anim" style="--d: 0.52s" aria-label="対応内容">
             <span>MV PRODUCTION</span>
             <span>SHORT VIDEO</span>
             <span>THUMBNAIL DESIGN</span>
@@ -1295,7 +1382,7 @@ body.modal-open { overflow: hidden; }
           </div>
         </div>
 
-        <div class="showcase" aria-label="制作実績ショーケース">
+        <div class="showcase hero-anim" style="--d: 0.24s" aria-label="制作実績ショーケース">
           <div class="showcase-label">
             <span>SHOWREEL // LATEST WORKS</span>
             <span class="rec">● REC 00:03:45:12</span>
@@ -1338,32 +1425,32 @@ body.modal-open { overflow: hidden; }
       </div>
 
       <div class="hero-stats">
-        <div class="stat-tile">
+        <div class="stat-tile hero-anim" style="--d: 0.62s">
           <span class="stat-label">スタンダードMV</span>
           <span class="stat-value highlight">15,000円〜</span>
           <span class="stat-note">いちばん人気・目安20,000円前後</span>
         </div>
-        <div class="stat-tile">
+        <div class="stat-tile hero-anim" style="--d: 0.69s">
           <span class="stat-label">キャラクター動き付きMV</span>
           <span class="stat-value">30,000〜40,000円</span>
           <span class="stat-note">動き演出＋本格デザイン</span>
         </div>
-        <div class="stat-tile">
+        <div class="stat-tile hero-anim" style="--d: 0.76s">
           <span class="stat-label">ショート動画</span>
           <span class="stat-value">2,000円〜</span>
           <span class="stat-note">縦型ショート対応</span>
         </div>
-        <div class="stat-tile">
+        <div class="stat-tile hero-anim" style="--d: 0.83s">
           <span class="stat-label">無料特典</span>
           <span class="stat-value">サムネ＆カット</span>
           <span class="stat-note">ショート用カット付き</span>
         </div>
-        <div class="stat-tile">
+        <div class="stat-tile hero-anim" style="--d: 0.9s">
           <span class="stat-label">基本納期</span>
           <span class="stat-value">1週間前後</span>
           <span class="stat-note">即日・翌日相談可</span>
         </div>
-        <div class="stat-tile">
+        <div class="stat-tile hero-anim" style="--d: 0.97s">
           <span class="stat-label">オプション</span>
           <span class="stat-value">背景・特殊効果</span>
           <span class="stat-note">+1,000〜3,000円</span>
@@ -1373,7 +1460,7 @@ body.modal-open { overflow: hidden; }
       <div class="timeline-strip" aria-hidden="true">
         <div class="timeline-meta">
           <span>TIMELINE // LAACAMO STUDIO</span>
-          <span>00:00:00:00 — 00:03:45:12</span>
+          <span class="timeline-code"><b id="timecode">00:00:00:00</b> — 00:03:45:12</span>
         </div>
         <div class="timeline-tracks">
           <div class="track-clip t1"></div>
@@ -1383,6 +1470,7 @@ body.modal-open { overflow: hidden; }
           <div class="track-clip t5"></div>
           <div class="track-clip t6"></div>
         </div>
+        <span class="playhead" id="playhead"></span>
       </div>
     </div>
 
@@ -1410,7 +1498,7 @@ body.modal-open { overflow: hidden; }
       <div class="works-grid" id="worksGrid">
 
         <!-- 1 -->
-        <article class="work-card featured" data-tags="collab" data-video="7Gm7R1IM2cI" data-title="【コラボ】革命デュアリズム" data-artist="泉川夏妃 様（コラボ）">
+        <article class="work-card featured reveal" data-tags="collab" data-video="7Gm7R1IM2cI" data-title="【コラボ】革命デュアリズム" data-artist="泉川夏妃 様（コラボ）">
           <button class="work-thumb" type="button" data-video="7Gm7R1IM2cI" data-title="【コラボ】革命デュアリズム" data-artist="泉川夏妃 様（コラボ）" aria-label="革命デュアリズム をサイト内で再生">
             <img src="https://i.ytimg.com/vi/7Gm7R1IM2cI/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/7Gm7R1IM2cI/hqdefault.jpg';" alt="革命デュアリズム（泉川夏妃 様）のYouTubeサムネイル" width="1280" height="720">
             <span class="work-badges"><span class="badge-group"><span class="badge pick">PICK UP</span><span class="badge">2026.09</span></span><span class="badge type">コラボMV</span></span>
@@ -1431,7 +1519,7 @@ body.modal-open { overflow: hidden; }
 
 
         <!-- 2 -->
-        <article class="work-card" data-tags="recent cover" data-video="SXnnliTit7g" data-title="今はいいんだよ。／MIMI" data-artist="如月ふみ 様">
+        <article class="work-card reveal" data-tags="recent cover" data-video="SXnnliTit7g" data-title="今はいいんだよ。／MIMI" data-artist="如月ふみ 様">
           <button class="work-thumb" type="button" data-video="SXnnliTit7g" data-title="今はいいんだよ。／MIMI" data-artist="如月ふみ 様" aria-label="今はいいんだよ。／MIMI をサイト内で再生">
             <img src="https://i.ytimg.com/vi/SXnnliTit7g/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/SXnnliTit7g/hqdefault.jpg';" alt="今はいいんだよ。／MIMI（如月ふみ 様）のYouTubeサムネイル" width="1280" height="720">
             <span class="work-badges"><span class="badge new">2026.12 NEW</span><span class="badge type">歌ってみたMV</span></span>
@@ -1451,7 +1539,7 @@ body.modal-open { overflow: hidden; }
         </article>
 
         <!-- 3 -->
-        <article class="work-card" data-tags="recent cover" data-video="LsGzZ2G9x4E" data-title="風になる／Covered by 陽葵ゆず" data-artist="陽葵ゆず 様">
+        <article class="work-card reveal" data-tags="recent cover" data-video="LsGzZ2G9x4E" data-title="風になる／Covered by 陽葵ゆず" data-artist="陽葵ゆず 様">
           <button class="work-thumb" type="button" data-video="LsGzZ2G9x4E" data-title="風になる／Covered by 陽葵ゆず" data-artist="陽葵ゆず 様" aria-label="風になる をサイト内で再生">
             <img src="https://i.ytimg.com/vi/LsGzZ2G9x4E/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/LsGzZ2G9x4E/hqdefault.jpg';" alt="風になる（陽葵ゆず 様）のYouTubeサムネイル" width="1280" height="720">
             <span class="work-badges"><span class="badge new">2026.10</span><span class="badge type">歌ってみたMV</span></span>
@@ -1471,7 +1559,7 @@ body.modal-open { overflow: hidden; }
         </article>
 
         <!-- 4 -->
-        <article class="work-card" data-tags="cover" data-video="2wR_OMcbySk" data-title="もぐもぐYUMMY!（猫又おかゆ）" data-artist="璃砂ゆら 様">
+        <article class="work-card reveal" data-tags="cover" data-video="2wR_OMcbySk" data-title="もぐもぐYUMMY!（猫又おかゆ）" data-artist="璃砂ゆら 様">
           <button class="work-thumb" type="button" data-video="2wR_OMcbySk" data-title="もぐもぐYUMMY!（猫又おかゆ）" data-artist="璃砂ゆら 様" aria-label="もぐもぐYUMMY! をサイト内で再生">
             <img src="https://i.ytimg.com/vi/2wR_OMcbySk/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/2wR_OMcbySk/hqdefault.jpg';" alt="もぐもぐYUMMY!（璃砂ゆら 様）のYouTubeサムネイル" width="1280" height="720">
             <span class="work-badges"><span class="badge">2025.09</span><span class="badge type">歌ってみたMV</span></span>
@@ -1491,7 +1579,7 @@ body.modal-open { overflow: hidden; }
         </article>
 
         <!-- 5 -->
-        <article class="work-card" data-tags="cover" data-video="oGGlr4xb2f4" data-title="コネクト（歌ってみた）" data-artist="夏野華火 × 星海りっか 様">
+        <article class="work-card reveal" data-tags="cover" data-video="oGGlr4xb2f4" data-title="コネクト（歌ってみた）" data-artist="夏野華火 × 星海りっか 様">
           <button class="work-thumb" type="button" data-video="oGGlr4xb2f4" data-title="コネクト（歌ってみた）" data-artist="夏野華火 × 星海りっか 様" aria-label="コネクト をサイト内で再生">
             <img src="https://i.ytimg.com/vi/oGGlr4xb2f4/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/oGGlr4xb2f4/hqdefault.jpg';" alt="コネクト（夏野華火 × 星海りっか 様）のYouTubeサムネイル" width="1280" height="720">
             <span class="work-badges"><span class="badge">2025.07</span><span class="badge type">歌ってみたMV</span></span>
@@ -1511,7 +1599,7 @@ body.modal-open { overflow: hidden; }
         </article>
 
         <!-- 6 -->
-        <article class="work-card" data-tags="cover" data-video="Dl_ROArmQ4E" data-title="快晴／Orangestar" data-artist="犬丸ぽてる 様">
+        <article class="work-card reveal" data-tags="cover" data-video="Dl_ROArmQ4E" data-title="快晴／Orangestar" data-artist="犬丸ぽてる 様">
           <button class="work-thumb" type="button" data-video="Dl_ROArmQ4E" data-title="快晴／Orangestar" data-artist="犬丸ぽてる 様" aria-label="快晴／Orangestar をサイト内で再生">
             <img src="https://i.ytimg.com/vi/Dl_ROArmQ4E/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Dl_ROArmQ4E/hqdefault.jpg';" alt="快晴（犬丸ぽてる 様）のYouTubeサムネイル" width="1280" height="720">
             <span class="work-badges"><span class="badge">2025.07</span><span class="badge type">歌ってみたMV</span></span>
@@ -1546,7 +1634,7 @@ body.modal-open { overflow: hidden; }
       </div>
 
       <div class="price-grid">
-        <div class="price-card featured">
+        <div class="price-card featured reveal">
           <span class="price-tag">いちばん人気</span>
           <div class="price-name">スタンダードMV</div>
           <div class="price-amount">15,000円〜 <small>/ 1本</small></div>
@@ -1558,7 +1646,7 @@ body.modal-open { overflow: hidden; }
           </ul>
         </div>
 
-        <div class="price-card">
+        <div class="price-card reveal">
           <span class="price-tag">キャラクターの動きをプラス</span>
           <div class="price-name">キャラクター動き付きMV</div>
           <div class="price-amount">30,000〜40,000円 <small>/ 1本</small></div>
@@ -1593,7 +1681,7 @@ body.modal-open { overflow: hidden; }
   <section id="about" class="band alt">
     <div class="wrap">
       <div class="two-col">
-        <div class="panel">
+        <div class="panel reveal">
           <div class="about-head">
             <div class="avatar-box">
               <img src="avatar.jpg" alt="らかも（Laacamo）のアイコン" width="76" height="76">
@@ -1616,49 +1704,49 @@ body.modal-open { overflow: hidden; }
           <div class="section-eyebrow">FLOW</div>
           <h2 class="section-title" style="margin-bottom:16px;">お取引の流れ</h2>
           <div class="flow-steps">
-            <div class="flow-step">
+            <div class="flow-step reveal">
               <div class="step-num">1</div>
               <div>
                 <strong>ご依頼内容・お見積もりの確認</strong>
                 <p>X（@Laacamo）のDMにてご要望をお伺いし、内容とお見積もりを確認します。</p>
               </div>
             </div>
-            <div class="flow-step">
+            <div class="flow-step reveal">
               <div class="step-num">2</div>
               <div>
                 <strong>料金のお支払い</strong>
                 <p>内容確定後、お支払い（銀行振込）をお願いしています。</p>
               </div>
             </div>
-            <div class="flow-step">
+            <div class="flow-step reveal">
               <div class="step-num">3</div>
               <div>
                 <strong>お支払い確認後、制作開始</strong>
                 <p>素材をお預かりし、制作をスタートします。</p>
               </div>
             </div>
-            <div class="flow-step">
+            <div class="flow-step reveal">
               <div class="step-num">4</div>
               <div>
                 <strong>ワンコーラス完成 → ご確認</strong>
                 <p>イメージ通りかご確認いただき、必要に応じて修正対応いたします。</p>
               </div>
             </div>
-            <div class="flow-step">
+            <div class="flow-step reveal">
               <div class="step-num">5</div>
               <div>
                 <strong>問題なければフルコーラス制作へ</strong>
                 <p>方向性が合いましたら、そのままフルコーラスの制作を進めます。</p>
               </div>
             </div>
-            <div class="flow-step">
+            <div class="flow-step reveal">
               <div class="step-num">6</div>
               <div>
                 <strong>フルコーラス完成 → ご確認・修正</strong>
                 <p>全体の仕上がりをご確認いただき、細かな調整を行います。</p>
               </div>
             </div>
-            <div class="flow-step">
+            <div class="flow-step reveal">
               <div class="step-num">7</div>
               <div>
                 <strong>最終納品</strong>
@@ -1694,42 +1782,42 @@ body.modal-open { overflow: hidden; }
       </div>
 
       <div class="faq-list">
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary><span class="faq-q-mark">Q</span>イラスト1枚からでも依頼できますか？<span class="faq-toggle">＋</span></summary>
           <p class="faq-a">はい、1枚絵からでも制作可能です。「スタンダードMV（15,000円〜）」は1〜2枚絵から対応しています。キャラクターの動きを付けたい場合は「キャラクター動き付きMV（30,000〜40,000円）」がおすすめです。</p>
         </details>
 
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary><span class="faq-q-mark">Q</span>イラストを発注する前でも相談できますか？<span class="faq-toggle">＋</span></summary>
           <p class="faq-a">もちろんです。「イラストの発注段階からのご相談も大歓迎」です。どんな絵があると動きを付けやすいか、構図のアドバイスも含めてお答えします。</p>
         </details>
 
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary><span class="faq-q-mark">Q</span>修正はいつ、どれくらいできますか？<span class="faq-toggle">＋</span></summary>
           <p class="faq-a">ワンコーラス完成時とフルコーラス完成時のそれぞれでご確認いただき、イメージとのすり合わせや細かな修正に対応しています。構成を大きく変える変更や追加演出は別途ご相談となる場合があります。最終納品後の変更は原則お受けしていません。</p>
         </details>
 
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary><span class="faq-q-mark">Q</span>お支払い方法は何がありますか？<span class="faq-toggle">＋</span></summary>
           <p class="faq-a">銀行振込でのお支払いに対応しています。初めてご依頼いただく個人のお客様には前払いにてお願いしています。振込先などの詳細はご相談時にご案内します。</p>
         </details>
 
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary><span class="faq-q-mark">Q</span>納期はどれくらいですか？<span class="faq-toggle">＋</span></summary>
           <p class="faq-a">基本納期は1週間前後です。お急ぎの方向けに即日・翌日納品オプションもありますので、まずはご希望の日をご相談ください。</p>
         </details>
 
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary><span class="faq-q-mark">Q</span>ショート動画だけ、サムネイルだけも頼めますか？<span class="faq-toggle">＋</span></summary>
           <p class="faq-a">はい。ショート動画制作は2,000円〜で対応しています。スタンダードMVでは、サムネイル＆ショート用カットを無料で制作しています。</p>
         </details>
 
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary><span class="faq-q-mark">Q</span>素材はどう送ればいいですか？<span class="faq-toggle">＋</span></summary>
           <p class="faq-a">イラスト（4K程度・頭や毛先が切れていないもの）と、コピー可能なテキストかPDFの歌詞をお送りください。歌割りがある場合はパートの明記をお願いします。ダウンロード期限のある素材は保存期限を最大日数に設定していただけると助かります。</p>
         </details>
 
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary><span class="faq-q-mark">Q</span>制作実績として公開されますか？<span class="faq-toggle">＋</span></summary>
           <p class="faq-a">基本的にSNSやポートフォリオに掲載させていただきます。「Laacamo」のクレジット表記をお願いしています。非公開希望の場合は事前にお知らせください。</p>
         </details>
@@ -1740,7 +1828,7 @@ body.modal-open { overflow: hidden; }
   <!-- ==================== CONTACT ==================== -->
   <section id="contact" class="band deep">
     <div class="wrap">
-      <div class="cta-box">
+      <div class="cta-box reveal">
         <div class="section-eyebrow" style="justify-content:center;">CONTACT // DM</div>
         <h2>まずはお気軽にご相談ください</h2>
         <p>「初めてのMVで何を用意すればいいか分からない」「この予算でどこまでできる？」といった段階からでも大歓迎です。下のテンプレートをコピーして、X（@Laacamo）のDMに貼り付けるだけでOKです。</p>
@@ -1806,6 +1894,94 @@ body.modal-open { overflow: hidden; }
 </div>
 
 <script>
+/* ---------- Scroll reveal (IntersectionObserver) ---------- */
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (!items.length) return;
+
+  function show(el) {
+    el.classList.add('in');
+    setTimeout(function () {
+      el.classList.remove('reveal');
+      el.classList.remove('in');
+      el.style.transitionDelay = '';
+    }, 1100);
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.remove('reveal'); });
+    return;
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    var batch = entries.filter(function (e) { return e.isIntersecting; });
+    batch.forEach(function (entry, i) {
+      var el = entry.target;
+      el.style.transitionDelay = Math.min(i * 70, 420) + 'ms';
+      show(el);
+      io.unobserve(el);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+  items.forEach(function (el) { io.observe(el); });
+
+  /* Safety net: reveal anything already near the viewport if the observer stays silent */
+  setTimeout(function () {
+    items.forEach(function (el) {
+      if (el.classList.contains('reveal') && !el.classList.contains('in') && el.getBoundingClientRect().top < window.innerHeight * 1.15) {
+        io.unobserve(el);
+        show(el);
+      }
+    });
+  }, 1500);
+})();
+
+/* ---------- Live timeline: moving playhead + counting timecode ---------- */
+(function () {
+  var strip = document.querySelector('.timeline-strip');
+  var playhead = document.getElementById('playhead');
+  var code = document.getElementById('timecode');
+  if (!strip || !playhead || !code) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var FPS = 24;
+  var TOTAL = (3 * 60 + 45) * FPS + 12; /* 00:03:45:12 */
+  var LOOP = 24000; /* ms for one full pass */
+  var acc = 0, last = 0, lastTextAt = 0, visible = true, width = 0;
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmt(frames) {
+    var ff = frames % FPS;
+    var s = Math.floor(frames / FPS);
+    var ss = s % 60, m = Math.floor(s / 60) % 60, h = Math.floor(s / 3600) % 24;
+    return pad(h) + ':' + pad(m) + ':' + pad(ss) + ':' + pad(ff);
+  }
+  function measure() { width = Math.max(0, strip.clientWidth - 2); }
+  measure();
+  window.addEventListener('resize', measure);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+    }, { threshold: 0 }).observe(strip);
+  }
+
+  function tick(now) {
+    if (!last) last = now;
+    var dt = Math.min(now - last, 100);
+    last = now;
+    if (visible && !document.hidden) acc += dt;
+    var p = (acc % LOOP) / LOOP;
+    playhead.style.transform = 'translate3d(' + (p * width).toFixed(1) + 'px, 0, 0)';
+    if (now - lastTextAt > 40) {
+      lastTextAt = now;
+      code.textContent = fmt(Math.floor(p * TOTAL));
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+
 /* ---------- Filter tabs ---------- */
 (function () {
   var buttons = document.querySelectorAll('.filter-btn');
@@ -1952,6 +2128,8 @@ body.modal-open { overflow: hidden; }
       var h = Math.max(8, Math.round(wave * 100));
       bar.style.height = h + '%';
       bar.style.opacity = (0.35 + (i % 5) * 0.13).toFixed(2);
+      bar.style.animationDuration = (0.55 + ((i * 37) % 71) / 100).toFixed(2) + 's';
+      bar.style.animationDelay = (-((i * 53) % 130) / 100).toFixed(2) + 's';
       frag.appendChild(bar);
     }
     el.appendChild(frag);
