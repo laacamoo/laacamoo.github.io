@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>mobile 390 check</title>
+<style>
+  html, body { margin: 0; background: #05060a; }
+  iframe { width: 390px; height: 844px; border: 0; background: #000; display: block; }
+  pre { position: fixed; left: 410px; top: 8px; color: #9f9; font: 12px monospace; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<iframe id="m390" src="/?v=3"></iframe>
+<pre id="out">loading</pre>
+<script>
+var f = document.getElementById('m390'), out = document.getElementById('out');
+function report() {
+  var d = f.contentDocument, w = f.contentWindow;
+  var iw = w.innerWidth;
+  var sw = Math.max(d.documentElement.scrollWidth, d.body.scrollWidth);
+  var wide = [];
+  d.querySelectorAll('body *').forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) return;
+    if (r.right <= iw + 0.5 && r.left >= -0.5) return;
+    // ignore things inside a clipped/scrolling ancestor
+    var p = el.parentElement;
+    while (p && p !== d.body) {
+      var cs = w.getComputedStyle(p);
+      if (cs.overflowX === 'auto' || cs.overflowX === 'scroll' || cs.overflowX === 'hidden' || cs.overflowX === 'clip') return;
+      p = p.parentElement;
+    }
+    wide.push(el.tagName + '.' + (typeof el.className === 'string' ? el.className : '') + ' L=' + Math.round(r.left) + ' R=' + Math.round(r.right));
+  });
+  out.textContent = JSON.stringify({
+    innerWidth: iw, innerHeight: w.innerHeight, scrollWidth: sw,
+    scrollWidthLeInnerWidth: sw <= iw,
+    docHeight: d.documentElement.scrollHeight,
+    wideCount: wide.length, wide: wide.slice(0, 30)
+  }, null, 1);
+}
+f.addEventListener('load', function () { setTimeout(report, 1400); });
+window.report = report;
+</script>
+</body>
+</html>
