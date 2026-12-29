@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>らかも | 歌ってみた・MV・ショート動画制作</title>
-<meta name="description" content="楽曲の世界観が伝わる歌ってみた・MV制作。1〜2枚のイラストからでも楽曲や歌声の魅力を引き立てるMVを制作します。MV制作10,000円〜（シンプル5,000円〜・プレミアム30,000円〜）、ショート動画2,000円〜。サムネイル＆ショート用カット無料、納期1週間前後。初めての方も大歓迎。">
+<meta name="description" content="楽曲の世界観が伝わる歌ってみた・MV制作。1〜2枚のイラストからでも楽曲や歌声の魅力を引き立てるMVを制作します。スタンダードMV 15,000円〜（ご依頼目安20,000円前後）、キャラクター動き付きMV 30,000〜40,000円、ショート動画2,000円〜。サムネイル＆ショート用カット無料、納期1週間前後。初めての方も大歓迎。">
 <meta property="og:title" content="らかも | 歌ってみた・MV・ショート動画制作">
-<meta property="og:description" content="楽曲の世界観が伝わる歌ってみた・MV制作。1〜2枚のイラストからでも楽曲や歌声の魅力を引き立てるMVを制作します。MV制作10,000円〜（シンプル5,000円〜）、ショート動画2,000円〜。">
+<meta property="og:description" content="楽曲の世界観が伝わる歌ってみた・MV制作。1〜2枚のイラストからでも楽曲や歌声の魅力を引き立てるMVを制作します。スタンダードMV 15,000円〜、キャラクター動き付きMV 30,000〜40,000円、ショート動画2,000円〜。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://laacamoo.github.io/">
 <meta property="og:site_name" content="らかも - Laacamo -">
 <meta property="og:image" content="https://i.ytimg.com/vi/SXnnliTit7g/maxresdefault.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="らかも | 歌ってみた・MV・ショート動画制作">
-<meta name="twitter:description" content="楽曲の世界観が伝わる歌ってみた・MV制作。1〜2枚のイラストからでも楽曲や歌声の魅力を引き立てるMVを制作します。MV制作10,000円〜（シンプル5,000円〜）、ショート動画2,000円〜。">
+<meta name="twitter:description" content="楽曲の世界観が伝わる歌ってみた・MV制作。1〜2枚のイラストからでも楽曲や歌声の魅力を引き立てるMVを制作します。スタンダードMV 15,000円〜、キャラクター動き付きMV 30,000〜40,000円、ショート動画2,000円〜。">
 <meta name="twitter:image" content="https://i.ytimg.com/vi/SXnnliTit7g/maxresdefault.jpg">
 <link rel="icon" href="avatar.jpg" type="image/jpeg">
 <link rel="apple-touch-icon" href="avatar.jpg">
@@ -403,6 +403,25 @@ img { max-width: 100%; }
   transition: transform 0.45s ease;
 }
 .show-main:hover img { transform: scale(1.04); }
+.show-main.featured { border-color: rgba(255, 92, 135, 0.55); box-shadow: 0 26px 70px rgba(255, 92, 135, 0.22), 0 26px 70px rgba(0, 0, 0, 0.6); }
+.show-pickup {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--accent-2), #ff7fa2);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  box-shadow: 0 8px 24px rgba(255, 92, 135, 0.45);
+  pointer-events: none;
+}
 .show-main-info {
   position: absolute;
   left: 0;
@@ -426,9 +445,12 @@ img { max-width: 100%; }
 
 .show-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
   margin-top: 10px;
+}
+@media (max-width: 560px) {
+  .show-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .show-mini {
   position: relative;
@@ -464,8 +486,8 @@ img { max-width: 100%; }
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: 32px;
-  height: 32px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: rgba(7, 10, 14, 0.62);
   border: 1px solid rgba(255, 255, 255, 0.6);
@@ -473,7 +495,7 @@ img { max-width: 100%; }
   place-items: center;
   color: #fff;
 }
-.mini-play svg { width: 13px; height: 13px; fill: currentColor; margin-left: 2px; }
+.mini-play svg { width: 11px; height: 11px; fill: currentColor; margin-left: 2px; }
 
 /* Play circle shared */
 .play-circle {
@@ -707,6 +729,11 @@ section.band::after {
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
 }
 .work-card.hidden { display: none; }
+.work-card.featured {
+  border-color: rgba(255, 92, 135, 0.55);
+  box-shadow: 0 14px 40px rgba(255, 92, 135, 0.14);
+}
+.work-card.featured:hover { border-color: var(--accent-2); }
 
 .work-thumb {
   position: relative;
@@ -762,6 +789,8 @@ section.band::after {
 }
 .badge.new { background: var(--accent-2); border-color: transparent; color: #fff; }
 .badge.type { color: var(--text); }
+.badge.pick { background: var(--accent); border-color: transparent; color: #061311; letter-spacing: 0.08em; }
+.badge-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
 .thumb-hint {
   position: absolute;
@@ -850,8 +879,10 @@ section.band::after {
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
+  max-width: 1080px;
+  margin: 0 auto;
 }
-@media (min-width: 860px) { .price-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 860px) { .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
 .price-card {
   position: relative;
   background: linear-gradient(180deg, var(--surface), #0e121c);
@@ -883,6 +914,7 @@ section.band::after {
 .price-name { font-size: 20px; font-weight: 800; }
 .price-amount { font-size: clamp(28px, 3vw, 38px); font-weight: 800; line-height: 1.15; }
 .price-amount small { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+.price-note { font-size: 13px; font-weight: 700; color: var(--accent); margin-top: -6px; }
 .price-list { list-style: none; display: grid; gap: 9px; font-size: 14px; color: var(--text-muted); }
 .price-list li { padding-left: 22px; position: relative; }
 .price-list li::before {
@@ -893,8 +925,11 @@ section.band::after {
   color: var(--accent);
   font-weight: 800;
 }
+.addon-head { max-width: 1080px; margin: 26px auto 0; }
+.addon-head .section-eyebrow { margin-bottom: 0; }
 .addon-box {
-  margin-top: 16px;
+  max-width: 1080px;
+  margin: 12px auto 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -1266,27 +1301,32 @@ body.modal-open { overflow: hidden; }
             <span class="rec">● REC 00:03:45:12</span>
           </div>
 
-          <button class="show-main" type="button" data-video="SXnnliTit7g" data-title="今はいいんだよ。／MIMI" data-artist="如月ふみ 様" aria-label="今はいいんだよ。／MIMI を再生">
-            <img src="https://i.ytimg.com/vi/SXnnliTit7g/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/SXnnliTit7g/hqdefault.jpg';" alt="今はいいんだよ。／MIMI（如月ふみ 様）のYouTubeサムネイル" width="1280" height="720">
+          <button class="show-main featured" type="button" data-video="7Gm7R1IM2cI" data-title="【コラボ】革命デュアリズム" data-artist="泉川夏妃 様（コラボ）" aria-label="【コラボ】革命デュアリズム を再生">
+            <img src="https://i.ytimg.com/vi/7Gm7R1IM2cI/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/7Gm7R1IM2cI/hqdefault.jpg';" alt="革命デュアリズム（泉川夏妃 様）のYouTubeサムネイル" width="1280" height="720">
+            <span class="show-pickup">PICK UP / 代表作</span>
             <span class="play-circle lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg></span>
             <span class="show-main-info">
-              <span class="sm-new">NEW RELEASE ・ 2026.12</span>
-              <strong>今はいいんだよ。／MIMI</strong>
-              <span class="sm-artist">如月ふみ 様 ・ 歌ってみたMV</span>
+              <span class="sm-new">PICK UP ・ コラボMV 2026.09</span>
+              <strong>【コラボ】革命デュアリズム</strong>
+              <span class="sm-artist">泉川夏妃 様（コラボ） ・ コラボMV</span>
             </span>
           </button>
 
           <div class="show-grid">
-            <button class="show-mini" type="button" data-video="-JrGwcHT6e0" data-title="オリジナル楽曲「With Me」" data-artist="羊ノゆき 様" aria-label="With Me を再生">
-              <img src="https://i.ytimg.com/vi/-JrGwcHT6e0/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/-JrGwcHT6e0/hqdefault.jpg';" alt="With Me（羊ノゆき 様）のYouTubeサムネイル" width="1280" height="720">
+            <button class="show-mini" type="button" data-video="SXnnliTit7g" data-title="今はいいんだよ。／MIMI" data-artist="如月ふみ 様" aria-label="今はいいんだよ。／MIMI を再生">
+              <img src="https://i.ytimg.com/vi/SXnnliTit7g/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/SXnnliTit7g/hqdefault.jpg';" alt="今はいいんだよ。／MIMI（如月ふみ 様）のYouTubeサムネイル" width="1280" height="720">
               <span class="mini-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg></span>
             </button>
             <button class="show-mini" type="button" data-video="LsGzZ2G9x4E" data-title="風になる／Covered by 陽葵ゆず" data-artist="陽葵ゆず 様" aria-label="風になる を再生">
               <img src="https://i.ytimg.com/vi/LsGzZ2G9x4E/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/LsGzZ2G9x4E/hqdefault.jpg';" alt="風になる（陽葵ゆず 様）のYouTubeサムネイル" width="1280" height="720">
               <span class="mini-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg></span>
             </button>
-            <button class="show-mini" type="button" data-video="7Gm7R1IM2cI" data-title="【コラボ】革命デュアリズム" data-artist="泉川夏妃 様（コラボ）" aria-label="革命デュアリズム を再生">
-              <img src="https://i.ytimg.com/vi/7Gm7R1IM2cI/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/7Gm7R1IM2cI/hqdefault.jpg';" alt="革命デュアリズム（泉川夏妃 様）のYouTubeサムネイル" width="1280" height="720">
+            <button class="show-mini" type="button" data-video="Dl_ROArmQ4E" data-title="快晴／Orangestar" data-artist="犬丸ぽてる 様" aria-label="快晴／Orangestar を再生">
+              <img src="https://i.ytimg.com/vi/Dl_ROArmQ4E/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Dl_ROArmQ4E/hqdefault.jpg';" alt="快晴（犬丸ぽてる 様）のYouTubeサムネイル" width="1280" height="720">
+              <span class="mini-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg></span>
+            </button>
+            <button class="show-mini" type="button" data-video="oGGlr4xb2f4" data-title="コネクト（歌ってみた）" data-artist="夏野華火 × 星海りっか 様" aria-label="コネクト を再生">
+              <img src="https://i.ytimg.com/vi/oGGlr4xb2f4/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/oGGlr4xb2f4/hqdefault.jpg';" alt="コネクト（夏野華火 × 星海りっか 様）のYouTubeサムネイル" width="1280" height="720">
               <span class="mini-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg></span>
             </button>
             <button class="show-mini" type="button" data-video="2wR_OMcbySk" data-title="もぐもぐYUMMY!（猫又おかゆ）" data-artist="璃砂ゆら 様" aria-label="もぐもぐYUMMY! を再生">
@@ -1299,19 +1339,14 @@ body.modal-open { overflow: hidden; }
 
       <div class="hero-stats">
         <div class="stat-tile">
-          <span class="stat-label">こだわりMVプラン</span>
-          <span class="stat-value highlight">10,000円〜</span>
-          <span class="stat-note">通常 15,000円〜</span>
+          <span class="stat-label">スタンダードMV</span>
+          <span class="stat-value highlight">15,000円〜</span>
+          <span class="stat-note">いちばん人気・目安20,000円前後</span>
         </div>
         <div class="stat-tile">
-          <span class="stat-label">シンプルプラン</span>
-          <span class="stat-value">5,000円〜</span>
-          <span class="stat-note">1枚絵からOK</span>
-        </div>
-        <div class="stat-tile">
-          <span class="stat-label">プレミアムプラン</span>
-          <span class="stat-value">30,000円〜</span>
-          <span class="stat-note">しっかり作り込み</span>
+          <span class="stat-label">キャラクター動き付きMV</span>
+          <span class="stat-value">30,000〜40,000円</span>
+          <span class="stat-note">動き演出＋本格デザイン</span>
         </div>
         <div class="stat-tile">
           <span class="stat-label">ショート動画</span>
@@ -1327,6 +1362,11 @@ body.modal-open { overflow: hidden; }
           <span class="stat-label">基本納期</span>
           <span class="stat-value">1週間前後</span>
           <span class="stat-note">即日・翌日相談可</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">オプション</span>
+          <span class="stat-value">背景・特殊効果</span>
+          <span class="stat-note">+1,000〜3,000円</span>
         </div>
       </div>
 
@@ -1356,20 +1396,41 @@ body.modal-open { overflow: hidden; }
         <div>
           <div class="section-eyebrow">WORKS // SELECTED MV</div>
           <h2 class="section-title">WORKS</h2>
-          <p class="section-sub">これまで担当させていただいたMV制作実績（最新作を含む7作品）。サムネイルをクリックすると、このページ内でそのまま再生できます。</p>
+          <p class="section-sub">これまで担当させていただいたMV制作実績（6作品）。サムネイルをクリックすると、このページ内でそのまま再生できます。</p>
         </div>
       </div>
 
       <div class="filter-row" role="tablist" aria-label="実績フィルター">
-        <button class="filter-btn active" data-filter="all" type="button">すべて (7)</button>
-        <button class="filter-btn" data-filter="recent" type="button">最新 (3)</button>
-        <button class="filter-btn" data-filter="original" type="button">オリジナル・コラボ (2)</button>
+        <button class="filter-btn active" data-filter="all" type="button">すべて (6)</button>
+        <button class="filter-btn" data-filter="recent" type="button">最新 (2)</button>
+        <button class="filter-btn" data-filter="collab" type="button">コラボ (1)</button>
         <button class="filter-btn" data-filter="cover" type="button">歌ってみた (5)</button>
       </div>
 
       <div class="works-grid" id="worksGrid">
 
         <!-- 1 -->
+        <article class="work-card featured" data-tags="collab" data-video="7Gm7R1IM2cI" data-title="【コラボ】革命デュアリズム" data-artist="泉川夏妃 様（コラボ）">
+          <button class="work-thumb" type="button" data-video="7Gm7R1IM2cI" data-title="【コラボ】革命デュアリズム" data-artist="泉川夏妃 様（コラボ）" aria-label="革命デュアリズム をサイト内で再生">
+            <img src="https://i.ytimg.com/vi/7Gm7R1IM2cI/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/7Gm7R1IM2cI/hqdefault.jpg';" alt="革命デュアリズム（泉川夏妃 様）のYouTubeサムネイル" width="1280" height="720">
+            <span class="work-badges"><span class="badge-group"><span class="badge pick">PICK UP</span><span class="badge">2026.09</span></span><span class="badge type">コラボMV</span></span>
+            <span class="play-circle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg></span>
+            <span class="thumb-hint"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>クリックで再生</span>
+          </button>
+          <div class="work-body">
+            <div class="work-meta"><span class="work-artist">泉川夏妃 様（コラボ）</span><span class="work-date">2026.09</span></div>
+            <h3 class="work-title">【コラボ】革命デュアリズム</h3>
+            <div class="tag-row"><span class="tag">#力強い</span><span class="tag">#掛け合い</span><span class="tag pink">#タイポグラフィ</span></div>
+            <p class="work-desc">二人の掛け合いと勢いが際立つ、力強いカメラワークとタイポグラフィ演出。</p>
+            <div class="work-actions">
+              <button class="work-play-btn" type="button" data-video="7Gm7R1IM2cI" data-title="【コラボ】革命デュアリズム" data-artist="泉川夏妃 様（コラボ）"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>再生する</button>
+              <a class="work-link" href="https://youtu.be/7Gm7R1IM2cI" target="_blank" rel="noopener">YouTubeで観る ↗</a>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- 2 -->
         <article class="work-card" data-tags="recent cover" data-video="SXnnliTit7g" data-title="今はいいんだよ。／MIMI" data-artist="如月ふみ 様">
           <button class="work-thumb" type="button" data-video="SXnnliTit7g" data-title="今はいいんだよ。／MIMI" data-artist="如月ふみ 様" aria-label="今はいいんだよ。／MIMI をサイト内で再生">
             <img src="https://i.ytimg.com/vi/SXnnliTit7g/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/SXnnliTit7g/hqdefault.jpg';" alt="今はいいんだよ。／MIMI（如月ふみ 様）のYouTubeサムネイル" width="1280" height="720">
@@ -1385,26 +1446,6 @@ body.modal-open { overflow: hidden; }
             <div class="work-actions">
               <button class="work-play-btn" type="button" data-video="SXnnliTit7g" data-title="今はいいんだよ。／MIMI" data-artist="如月ふみ 様"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>再生する</button>
               <a class="work-link" href="https://youtu.be/SXnnliTit7g" target="_blank" rel="noopener">YouTubeで観る ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 2 -->
-        <article class="work-card" data-tags="recent original" data-video="-JrGwcHT6e0" data-title="オリジナル楽曲「With Me」" data-artist="羊ノゆき 様">
-          <button class="work-thumb" type="button" data-video="-JrGwcHT6e0" data-title="オリジナル楽曲「With Me」" data-artist="羊ノゆき 様" aria-label="オリジナル楽曲「With Me」をサイト内で再生">
-            <img src="https://i.ytimg.com/vi/-JrGwcHT6e0/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/-JrGwcHT6e0/hqdefault.jpg';" alt="With Me（羊ノゆき 様）のYouTubeサムネイル" width="1280" height="720">
-            <span class="work-badges"><span class="badge new">2026.11</span><span class="badge type">オリジナルMV</span></span>
-            <span class="play-circle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg></span>
-            <span class="thumb-hint"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>クリックで再生</span>
-          </button>
-          <div class="work-body">
-            <div class="work-meta"><span class="work-artist">羊ノゆき 様</span><span class="work-date">2026.11</span></div>
-            <h3 class="work-title">オリジナル楽曲「With Me」</h3>
-            <div class="tag-row"><span class="tag">#切ない</span><span class="tag">#世界観</span><span class="tag pink">#オリジナル</span></div>
-            <p class="work-desc">大切な1曲に込められた想いや世界観を丁寧に汲み取り、心を込めて制作しました。</p>
-            <div class="work-actions">
-              <button class="work-play-btn" type="button" data-video="-JrGwcHT6e0" data-title="オリジナル楽曲「With Me」" data-artist="羊ノゆき 様"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>再生する</button>
-              <a class="work-link" href="https://youtu.be/-JrGwcHT6e0" target="_blank" rel="noopener">YouTubeで観る ↗</a>
             </div>
           </div>
         </article>
@@ -1430,26 +1471,6 @@ body.modal-open { overflow: hidden; }
         </article>
 
         <!-- 4 -->
-        <article class="work-card" data-tags="original cover" data-video="7Gm7R1IM2cI" data-title="【コラボ】革命デュアリズム" data-artist="泉川夏妃 様（コラボ）">
-          <button class="work-thumb" type="button" data-video="7Gm7R1IM2cI" data-title="【コラボ】革命デュアリズム" data-artist="泉川夏妃 様（コラボ）" aria-label="革命デュアリズム をサイト内で再生">
-            <img src="https://i.ytimg.com/vi/7Gm7R1IM2cI/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/7Gm7R1IM2cI/hqdefault.jpg';" alt="革命デュアリズム（泉川夏妃 様）のYouTubeサムネイル" width="1280" height="720">
-            <span class="work-badges"><span class="badge">2026.09</span><span class="badge type">コラボMV</span></span>
-            <span class="play-circle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg></span>
-            <span class="thumb-hint"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>クリックで再生</span>
-          </button>
-          <div class="work-body">
-            <div class="work-meta"><span class="work-artist">泉川夏妃 様（コラボ）</span><span class="work-date">2026.09</span></div>
-            <h3 class="work-title">【コラボ】革命デュアリズム</h3>
-            <div class="tag-row"><span class="tag">#力強い</span><span class="tag">#掛け合い</span><span class="tag pink">#タイポグラフィ</span></div>
-            <p class="work-desc">二人の掛け合いと勢いが際立つ、力強いカメラワークとタイポグラフィ演出。</p>
-            <div class="work-actions">
-              <button class="work-play-btn" type="button" data-video="7Gm7R1IM2cI" data-title="【コラボ】革命デュアリズム" data-artist="泉川夏妃 様（コラボ）"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>再生する</button>
-              <a class="work-link" href="https://youtu.be/7Gm7R1IM2cI" target="_blank" rel="noopener">YouTubeで観る ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 5 -->
         <article class="work-card" data-tags="cover" data-video="2wR_OMcbySk" data-title="もぐもぐYUMMY!（猫又おかゆ）" data-artist="璃砂ゆら 様">
           <button class="work-thumb" type="button" data-video="2wR_OMcbySk" data-title="もぐもぐYUMMY!（猫又おかゆ）" data-artist="璃砂ゆら 様" aria-label="もぐもぐYUMMY! をサイト内で再生">
             <img src="https://i.ytimg.com/vi/2wR_OMcbySk/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/2wR_OMcbySk/hqdefault.jpg';" alt="もぐもぐYUMMY!（璃砂ゆら 様）のYouTubeサムネイル" width="1280" height="720">
@@ -1469,7 +1490,7 @@ body.modal-open { overflow: hidden; }
           </div>
         </article>
 
-        <!-- 6 -->
+        <!-- 5 -->
         <article class="work-card" data-tags="cover" data-video="oGGlr4xb2f4" data-title="コネクト（歌ってみた）" data-artist="夏野華火 × 星海りっか 様">
           <button class="work-thumb" type="button" data-video="oGGlr4xb2f4" data-title="コネクト（歌ってみた）" data-artist="夏野華火 × 星海りっか 様" aria-label="コネクト をサイト内で再生">
             <img src="https://i.ytimg.com/vi/oGGlr4xb2f4/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/oGGlr4xb2f4/hqdefault.jpg';" alt="コネクト（夏野華火 × 星海りっか 様）のYouTubeサムネイル" width="1280" height="720">
@@ -1489,7 +1510,7 @@ body.modal-open { overflow: hidden; }
           </div>
         </article>
 
-        <!-- 7 -->
+        <!-- 6 -->
         <article class="work-card" data-tags="cover" data-video="Dl_ROArmQ4E" data-title="快晴／Orangestar" data-artist="犬丸ぽてる 様">
           <button class="work-thumb" type="button" data-video="Dl_ROArmQ4E" data-title="快晴／Orangestar" data-artist="犬丸ぽてる 様" aria-label="快晴／Orangestar をサイト内で再生">
             <img src="https://i.ytimg.com/vi/Dl_ROArmQ4E/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Dl_ROArmQ4E/hqdefault.jpg';" alt="快晴（犬丸ぽてる 様）のYouTubeサムネイル" width="1280" height="720">
@@ -1520,52 +1541,44 @@ body.modal-open { overflow: hidden; }
         <div>
           <div class="section-eyebrow">PRICE // PLANS</div>
           <h2 class="section-title">PRICE</h2>
-          <p class="section-sub">ご予算・イメージに合わせて選べるプラン。まずはお見積りのみでもお気軽にどうぞ。</p>
+          <p class="section-sub">2つのプラン＋オプションから選べる料金構成。まずはお見積りのみでもお気軽にどうぞ。</p>
         </div>
       </div>
 
       <div class="price-grid">
-        <div class="price-card">
-          <span class="price-tag">気軽にスタート</span>
-          <div class="price-name">シンプルプラン</div>
-          <div class="price-amount">5,000円〜 <small>/ 1本</small></div>
-          <ul class="price-list">
-            <li>歌詞テロップ中心のリリックモーション</li>
-            <li>1枚絵から制作可能</li>
-            <li>まずは気軽にMVを出したい方向け</li>
-          </ul>
-        </div>
-
         <div class="price-card featured">
-          <span class="price-tag">いちばん人気・限定価格</span>
-          <div class="price-name">こだわりMVプラン</div>
-          <div class="price-amount">10,000円〜 <small>（通常 15,000円〜）</small></div>
+          <span class="price-tag">いちばん人気</span>
+          <div class="price-name">スタンダードMV</div>
+          <div class="price-amount">15,000円〜 <small>/ 1本</small></div>
+          <div class="price-note">ご依頼目安：20,000円前後</div>
           <ul class="price-list">
-            <li>1〜2枚絵＋歌詞・カメラワーク・エフェクト</li>
-            <li>キャラの動き演出（パペット対応）可</li>
-            <li>サムネイル＆ショート用カットを無料制作</li>
+            <li>1〜2枚絵からOK</li>
+            <li>歌詞モーション・カメラワーク・エフェクト演出</li>
+            <li>サムネイル＆ショート用カット無料制作</li>
           </ul>
         </div>
 
         <div class="price-card">
-          <span class="price-tag">しっかり作り込み</span>
-          <div class="price-name">プレミアムプラン</div>
-          <div class="price-amount">30,000円〜 <small>/ 1本</small></div>
+          <span class="price-tag">キャラクターの動きをプラス</span>
+          <div class="price-name">キャラクター動き付きMV</div>
+          <div class="price-amount">30,000〜40,000円 <small>/ 1本</small></div>
           <ul class="price-list">
-            <li>リリック＋エフェクト＋デザイン演出</li>
-            <li>画面構成・タイポグラフィまで徹底設計</li>
-            <li>オリジナル曲や勝負の1曲におすすめ</li>
+            <li>髪の揺れ・瞬き・表情変化などキャラクターの動き演出</li>
+            <li>本格デザイン＆エフェクト</li>
           </ul>
         </div>
       </div>
 
+      <div class="addon-head">
+        <div class="section-eyebrow">OPTIONS // オプション・その他</div>
+      </div>
       <div class="addon-box">
         <div class="addon-item">
           <strong>ショート動画制作：2,000円〜</strong>
           <span>YouTubeショート・TikTok向けの縦型動画も対応しています。</span>
         </div>
         <div class="addon-item">
-          <strong>背景素材・特殊効果：+1,000〜3,000円</strong>
+          <strong>背景素材・特殊効果追加：+1,000〜3,000円</strong>
           <span>背景イラストがない場合もこちらで用意・編集できます。</span>
         </div>
         <div class="addon-item">
@@ -1655,7 +1668,7 @@ body.modal-open { overflow: hidden; }
       <div class="faq-list">
         <details class="faq-item">
           <summary><span class="faq-q-mark">Q</span>イラスト1枚からでも依頼できますか？<span class="faq-toggle">＋</span></summary>
-          <p class="faq-a">はい、1枚絵からでも制作可能です。歌詞テロップ中心の「シンプルプラン（5,000円〜）」は1枚絵から、動きやエフェクトを入れる「こだわりMVプラン（10,000円〜）」は1〜2枚絵を目安に対応しています。</p>
+          <p class="faq-a">はい、1枚絵からでも制作可能です。「スタンダードMV（15,000円〜）」は1〜2枚絵から対応しています。キャラクターの動きを付けたい場合は「キャラクター動き付きMV（30,000〜40,000円）」がおすすめです。</p>
         </details>
 
         <details class="faq-item">
@@ -1680,7 +1693,7 @@ body.modal-open { overflow: hidden; }
 
         <details class="faq-item">
           <summary><span class="faq-q-mark">Q</span>ショート動画だけ、サムネイルだけも頼めますか？<span class="faq-toggle">＋</span></summary>
-          <p class="faq-a">はい。ショート動画制作は2,000円〜で対応しています。こだわりMVプランでは、サムネイル＆ショート用カットを無料で制作しています。</p>
+          <p class="faq-a">はい。ショート動画制作は2,000円〜で対応しています。スタンダードMVでは、サムネイル＆ショート用カットを無料で制作しています。</p>
         </details>
 
         <details class="faq-item">
@@ -1717,7 +1730,7 @@ body.modal-open { overflow: hidden; }
           </div>
           <pre id="templateText">【MV制作のご依頼】
 ・楽曲名：
-・希望プラン：シンプル（5,000円〜）／こだわりMV（10,000円〜）／プレミアム（30,000円〜）／ショートのみ（2,000円〜）
+・希望プラン：スタンダードMV（15,000円〜）／キャラクター動き付きMV（30,000〜40,000円）／ショートのみ（2,000円〜）
 ・イラストの有無：あり（　枚）／なし（発注前・相談したい）
 ・希望納期：〇月〇日まで（目安：1週間前後）
 ・その他メモ：</pre>
