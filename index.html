@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ja" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>らかも | MV・ショート動画制作</title>
+<meta name="description" content="楽曲の世界観が伝わる歌ってみた・MV制作。1〜2枚のイラストからでも楽曲や歌声の魅力を引き立てるMVを制作します。MV制作10,000円〜（シンプル5,000円〜）、ショート動画2,000円〜。初めての方も大歓迎。">
+<meta property="og:title" content="らかも | MV・ショート動画制作">
+<meta property="og:description" content="楽曲の世界観が伝わる歌ってみた・MV制作。1〜2枚のイラストからでも楽曲や歌声の魅力を引き立てるMVを制作します。MV制作10,000円〜（シンプル5,000円〜）、ショート動画2,000円〜。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://laacamoo.github.io/">
+<meta property="og:site_name" content="らかも - Laacamo -">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="らかも | MV・ショート動画制作">
+<meta name="twitter:description" content="楽曲の世界観が伝わる歌ってみた・MV制作。1〜2枚のイラストからでも楽曲や歌声の魅力を引き立てるMVを制作します。MV制作10,000円〜（シンプル5,000円〜）、ショート動画2,000円〜。">
+<style>
+/*
+  Three things this page could be:
+  1. A dark video-editing studio monitor & timeline (deep obsidian #0B0D13, mint-cyan timecode #5CE1B8, coral-pink accent #FF5C87).
+  2. An indie CD liner-notes booklet (warm cream paper #F6F1E7, gold foil #C89B3C).
+  3. A live-house neon flyer (deep violet #190B28, electric magenta #E935A2).
+  Chosen: 1 — Video-editing studio monitor & timeline. It fits an MV & short-video creator ("Laacamo") naturally: a dark monitor ground makes video thumbnails and atmosphere tags pop, while subtle timeline tracks and timecode accents show craft without clutter.
+*/
+:root {
+  --bg: #0B0D13;
+  --surface: #131722;
+  --surface-2: #1A2030;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #F4F6FB;
+  --text-muted: #A6B0C6;
+  --accent: #5CE1B8;
+  --accent-2: #FF5C87;
+  --accent-soft: rgba(92, 225, 184, 0.14);
+  --accent-2-soft: rgba(255, 92, 135, 0.15);
+  --shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+  background:
+    radial-gradient(900px 420px at 15% -5%, rgba(92, 225, 184, 0.12), transparent 60%),
+    radial-gradient(760px 400px at 90% 8%, rgba(255, 92, 135, 0.11), transparent 58%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(11, 13, 19, 0.84);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--accent), #3BB4E5);
+  display: grid;
+  place-items: center;
+  color: #071015;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 8px 11px;
+  border-radius: 10px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-links a:hover,
+.nav-links a:active {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* Hero */
+.hero {
+  padding: 32px 0 26px;
+}
+
+.hero-frame {
+  position: relative;
+  border: 1px solid var(--border-strong);
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(22, 27, 40, 0.94), rgba(13, 16, 24, 0.98));
+  padding: 26px 22px 22px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  align-items: center;
+}
+
+@media (min-width: 820px) {
+  .hero-frame {
+    padding: 36px 34px 28px;
+  }
+  .hero-grid {
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 28px;
+  }
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(92, 225, 184, 0.35);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.hero h1 {
+  font-size: clamp(26px, 5vw, 40px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
+
+.hero h1 span {
+  color: var(--accent);
+}
+
+.hero-lead {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-bottom: 20px;
+  max-width: 58ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.12s, background 0.15s, border-color 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #061311;
+}
+
+.btn-primary:hover {
+  background: #73ecc6;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.hero-specs {
+  background: rgba(8, 10, 15, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.spec-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.spec-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.spec-value {
+  font-size: 15px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.spec-value.highlight {
+  color: var(--accent);
+}
+
+/* Timeline bar decoration */
+.timeline-strip {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 8px;
+}
+
+.timeline-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.timeline-tracks {
+  display: grid;
+  grid-template-columns: 2fr 3fr 2fr 1.5fr;
+  gap: 6px;
+  height: 10px;
+}
+
+.track-clip {
+  border-radius: 5px;
+}
+
+.t1 { background: rgba(92, 225, 184, 0.65); }
+.t2 { background: rgba(255, 92, 135, 0.60); }
+.t3 { background: rgba(114, 158, 255, 0.55); }
+.t4 { background: rgba(255, 206, 92, 0.55); }
+
+/* Sections */
+section {
+  padding: 28px 0;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.section-sub {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Filter tabs */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filter-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.filter-btn.active {
+  background: var(--accent);
+  color: #061311;
+  border-color: var(--accent);
+}
+
+/* Works grid */
+.works-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 680px) {
+  .works-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 980px) {
+  .works-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.work-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.work-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.work-card.hidden {
+  display: none;
+}
+
+.work-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.thumb-1 { background: linear-gradient(135deg, #1b2845, #472d5b); }
+.thumb-2 { background: linear-gradient(135deg, #2b1f3a, #70264c); }
+.thumb-3 { background: linear-gradient(135deg, #133b44, #286a62); }
+.thumb-4 { background: linear-gradient(135deg, #4b1525, #8a2335); }
+.thumb-5 { background: linear-gradient(135deg, #18345e, #246a9c); }
+.thumb-6 { background: linear-gradient(135deg, #3c1e4a, #843b62); }
+.thumb-7 { background: linear-gradient(135deg, #3a2449, #69417d); }
+
+.work-badges {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.badge.new {
+  background: var(--accent-2);
+  border-color: transparent;
+}
+
+.play-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: grid;
+  place-items: center;
+  align-self: center;
+  color: #fff;
+  font-size: 15px;
+}
+
+.work-thumb-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.work-body {
+  padding: 15px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.work-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.work-artist {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.work-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.work-link {
+  margin-top: 4px;
+  min-height: 44px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.work-link:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+/* Price */
+.price-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 780px) {
+  .price-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.price-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.price-card.featured {
+  border-color: rgba(92, 225, 184, 0.55);
+  background: linear-gradient(180deg, rgba(92, 225, 184, 0.09), var(--surface) 45%);
+}
+
+.price-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+}
+
+.price-card.featured .price-tag {
+  background: var(--accent);
+  color: #061311;
+}
+
+.price-name {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.price-amount {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.price-amount small {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.price-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.price-list li::before {
+  content: "✓ ";
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.addon-box {
+  margin-top: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: grid;
+  gap: 8px;
+}
+
+@media (min-width: 720px) {
+  .addon-box {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.addon-item strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.addon-item span {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* About & Flow */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 820px) {
+  .two-col {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.about-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.avatar-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: #F4EFEA;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid var(--border-strong);
+}
+
+.flow-steps {
+  display: grid;
+  gap: 12px;
+}
+
+.flow-step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.flow-step strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+.flow-step p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Accordion for notes */
+details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.notes-list {
+  margin-top: 12px;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Contact CTA */
+.cta-box {
+  background: linear-gradient(135deg, rgba(92, 225, 184, 0.15), rgba(255, 92, 135, 0.13));
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  padding: 26px 20px;
+  text-align: center;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+
+.cta-box h2 {
+  font-size: 22px;
+}
+
+.cta-box p {
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 52ch;
+}
+
+footer {
+  text-align: center;
+  padding-top: 18px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">R</span>
+      <span>らかも - Laacamo -</span>
+    </a>
+    <nav class="nav-links" aria-label="サイト内ナビゲーション">
+      <a href="#works">WORKS</a>
+      <a href="#price">PRICE</a>
+      <a href="#about">ABOUT</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="container">
+  <section class="hero">
+    <div class="hero-frame">
+      <div class="hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>ご依頼受付中 ・ 初めての方も大歓迎</span>
+          </div>
+          <h1>楽曲の世界観が伝わる<br><span>歌ってみた・MV制作</span></h1>
+          <p class="hero-lead">
+            1〜2枚のイラストからでも、楽曲や歌声の魅力を引き立てるMVを制作します。「初めてで流れが分からない」「まずは見積もりだけ」というご相談も大歓迎です。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://x.com/Laacamo" target="_blank" rel="noopener">X（@Laacamo）で相談する</a>
+            <a class="btn btn-secondary" href="#works">制作実績を見る</a>
+          </div>
+        </div>
+
+        <div class="hero-specs">
+          <div class="spec-row">
+            <span class="spec-label">MV制作料金</span>
+            <span class="spec-value highlight">10,000円〜（シンプル 5,000円〜）</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">基本納期</span>
+            <span class="spec-value">1週間前後（即日・翌日相談可）</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">無料特典</span>
+            <span class="spec-value">サムネ＆ショート用カット</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">ショート動画</span>
+            <span class="spec-value">2,000円〜</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-strip" aria-hidden="true">
+        <div class="timeline-meta">
+          <span>TIMELINE // LAACAMO STUDIO</span>
+          <span>00:00:00:00 — 00:03:45:12</span>
+        </div>
+        <div class="timeline-tracks">
+          <div class="track-clip t1"></div>
+          <div class="track-clip t2"></div>
+          <div class="track-clip t3"></div>
+          <div class="track-clip t4"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">WORKS</h2>
+        <p class="section-sub">これまで担当させていただいたMV制作実績（最新作を含む7作品）</p>
+      </div>
+    </div>
+
+    <div class="filter-row" role="tablist" aria-label="実績フィルター">
+      <button class="filter-btn active" data-filter="all" type="button">すべて (7)</button>
+      <button class="filter-btn" data-filter="recent" type="button">最新 (3)</button>
+      <button class="filter-btn" data-filter="original" type="button">オリジナル・コラボ (2)</button>
+      <button class="filter-btn" data-filter="cover" type="button">歌ってみた (5)</button>
+    </div>
+
+    <div class="works-grid">
+      <article class="work-card" data-tags="recent cover">
+        <div class="work-thumb thumb-1">
+          <div class="work-badges">
+            <span class="badge new">2026.12 NEW</span>
+            <span class="badge">歌ってみたMV</span>
+          </div>
+          <div class="play-circle" aria-hidden="true">▶</div>
+          <div class="work-thumb-title">今はいいんだよ。／MIMI</div>
+        </div>
+        <div class="work-body">
+          <div class="work-artist">如月ふみ 様</div>
+          <h3 class="work-title">今はいいんだよ。／MIMI</h3>
+          <p class="work-desc">儚く優しい歌声に合わせて、繊細な光と余白を活かした演出で仕上げました。</p>
+          <a class="work-link" href="https://youtu.be/SXnnliTit7g" target="_blank" rel="noopener">YouTubeで観る ↗</a>
+        </div>
+      </article>
+
+      <article class="work-card" data-tags="recent original">
+        <div class="work-thumb thumb-2">
+          <div class="work-badges">
+            <span class="badge new">2026.11</span>
+            <span class="badge">オリジナルMV</span>
+          </div>
+          <div class="play-circle" aria-hidden="true">▶</div>
+          <div class="work-thumb-title">With Me</div>
+        </div>
+        <div class="work-body">
+          <div class="work-artist">羊ノゆき 様</div>
+          <h3 class="work-title">オリジナル楽曲「With Me」</h3>
+          <p class="work-desc">大切な1曲に込められた想いや世界観を丁寧に汲み取り、心を込めて制作しました。</p>
+          <a class="work-link" href="https://x.com/Laacamo" target="_blank" rel="noopener">Xの制作紹介を見る ↗</a>
+        </div>
+      </article>
+
+      <article class="work-card" data-tags="recent cover">
+        <div class="work-thumb thumb-3">
+          <div class="work-badges">
+            <span class="badge new">2026.10</span>
+            <span class="badge">歌ってみたMV</span>
+          </div>
+          <div class="play-circle" aria-hidden="true">▶</div>
+          <div class="work-thumb-title">風になる</div>
+        </div>
+        <div class="work-body">
+          <div class="work-artist">陽葵ゆず 様</div>
+          <h3 class="work-title">風になる／Covered by 陽葵ゆず</h3>
+          <p class="work-desc">優しい歌声に合う、爽やかでふわっと可愛い雰囲気を大切に制作しました。</p>
+          <a class="work-link" href="https://youtu.be/LsGzZ2G9x4E" target="_blank" rel="noopener">YouTubeで観る ↗</a>
+        </div>
+      </article>
+
+      <article class="work-card" data-tags="original cover">
+        <div class="work-thumb thumb-4">
+          <div class="work-badges">
+            <span class="badge">コラボMV</span>
+          </div>
+          <div class="play-circle" aria-hidden="true">▶</div>
+          <div class="work-thumb-title">革命デュアリズム</div>
+        </div>
+        <div class="work-body">
+          <div class="work-artist">泉川夏妃 様（コラボ）</div>
+          <h3 class="work-title">【コラボ】革命デュアリズム</h3>
+          <p class="work-desc">二人の掛け合いと勢いが際立つ、力強いカメラワークとタイポグラフィ演出。</p>
+          <a class="work-link" href="https://www.youtube.com/results?search_query=%E6%B3%89%E5%B7%9D%E5%A4%8F%E5%A6%83+%E9%9D%A9%E5%91%BD%E3%83%87%E3%83%A5%E3%82%A2%E3%83%AA%E3%82%BA%E3%83%A0" target="_blank" rel="noopener">YouTubeで探す ↗</a>
+        </div>
+      </article>
+
+      <article class="work-card" data-tags="cover">
+        <div class="work-thumb thumb-5">
+          <div class="work-badges">
+            <span class="badge">歌ってみたMV</span>
+          </div>
+          <div class="play-circle" aria-hidden="true">▶</div>
+          <div class="work-thumb-title">快晴／Orangestar</div>
+        </div>
+        <div class="work-body">
+          <div class="work-artist">犬丸ぽてる 様</div>
+          <h3 class="work-title">快晴／Orangestar</h3>
+          <p class="work-desc">夏空のような透明感と疾走感を意識した、爽快なリリックモーション。</p>
+          <a class="work-link" href="https://www.youtube.com/results?search_query=%E7%8A%AC%E4%B8%B8%E3%81%BD%E3%81%A6%E3%82%8B+%E5%BF%AB%E6%99%B4" target="_blank" rel="noopener">YouTubeで探す ↗</a>
+        </div>
+      </article>
+
+      <article class="work-card" data-tags="cover">
+        <div class="work-thumb thumb-6">
+          <div class="work-badges">
+            <span class="badge">歌ってみたMV</span>
+          </div>
+          <div class="play-circle" aria-hidden="true">▶</div>
+          <div class="work-thumb-title">コネクト</div>
+        </div>
+        <div class="work-body">
+          <div class="work-artist">夏野華火 × 星海りっか 様</div>
+          <h3 class="work-title">コネクト（歌ってみた）</h3>
+          <p class="work-desc">デュエットの魅力が引き立つ画面構成と、感情に寄り添うエフェクト演出。</p>
+          <a class="work-link" href="https://www.youtube.com/results?search_query=%E5%A4%8F%E9%87%8E%E8%8F%AF%E7%81%AB+%E6%98%9F%E6%B5%B7%E3%82%8A%E3%81%A3%E3%81%8B+%E3%82%B3%E3%83%8D%E3%82%AF%E3%83%88" target="_blank" rel="noopener">YouTubeで探す ↗</a>
+        </div>
+      </article>
+
+      <article class="work-card" data-tags="cover">
+        <div class="work-thumb thumb-7">
+          <div class="work-badges">
+            <span class="badge">歌ってみたMV</span>
+          </div>
+          <div class="play-circle" aria-hidden="true">▶</div>
+          <div class="work-thumb-title">もぐもぐYUMMY!</div>
+        </div>
+        <div class="work-body">
+          <div class="work-artist">璃砂ゆら 様</div>
+          <h3 class="work-title">もぐもぐYUMMY!（猫又おかゆ）</h3>
+          <p class="work-desc">可愛らしさとポップなリズム感が弾ける、楽しい動きのMV演出。</p>
+          <a class="work-link" href="https://www.youtube.com/results?search_query=%E7%92%83%E7%A0%82%E3%82%86%E3%82%89+%E3%82%82%E3%81%90%E3%82%82%E3%81%90YUMMY" target="_blank" rel="noopener">YouTubeで探す ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">PRICE</h2>
+        <p class="section-sub">ご予算・イメージに合わせて選べるプラン。まずはお見積りのみでもお気軽にどうぞ。</p>
+      </div>
+    </div>
+
+    <div class="price-grid">
+      <div class="price-card">
+        <span class="price-tag">気軽にスタート</span>
+        <div class="price-name">シンプルプラン</div>
+        <div class="price-amount">5,000円〜 <small>/ 1本</small></div>
+        <ul class="price-list">
+          <li>歌詞テロップ中心のリリックモーション</li>
+          <li>1枚絵から制作可能</li>
+          <li>まずは気軽にMVを出したい方向け</li>
+        </ul>
+      </div>
+
+      <div class="price-card featured">
+        <span class="price-tag">いちばん人気・限定価格</span>
+        <div class="price-name">こだわりMVプラン</div>
+        <div class="price-amount">10,000円〜 <small>（通常 15,000円〜）</small></div>
+        <ul class="price-list">
+          <li>1〜2枚絵＋歌詞・カメラワーク・エフェクト</li>
+          <li>キャラの動き演出（パペット対応）可</li>
+          <li>サムネイル＆ショート用カットを無料制作</li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <span class="price-tag">しっかり作り込み</span>
+        <div class="price-name">プレミアムプラン</div>
+        <div class="price-amount">30,000円〜 <small>/ 1本</small></div>
+        <ul class="price-list">
+          <li>リリック＋エフェクト＋デザイン演出</li>
+          <li>画面構成・タイポグラフィまで徹底設計</li>
+          <li>オリジナル曲や勝負の1曲におすすめ</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="addon-box">
+      <div class="addon-item">
+        <strong>ショート動画制作：2,000円〜</strong>
+        <span>YouTubeショート・TikTok向けの縦型動画も対応しています。</span>
+      </div>
+      <div class="addon-item">
+        <strong>背景素材・特殊効果：+1,000〜3,000円</strong>
+        <span>背景イラストがない場合もこちらで用意・編集できます。</span>
+      </div>
+      <div class="addon-item">
+        <strong>基本納期：1週間前後</strong>
+        <span>お急ぎの方向けに即日・翌日納品オプションもあります。</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="two-col">
+      <div class="panel">
+        <div class="about-head">
+          <div class="avatar-box" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+              <path d="M10 13L8 7L15 11H25L32 7L30 13C32.5 16 33 20 32 25C31 30 26 33 20 33C14 33 9 30 8 25C7 20 7.5 16 10 13Z" stroke="#2C2729" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="15.5" cy="20" r="1.6" fill="#2C2729"/>
+              <circle cx="24.5" cy="20" r="1.6" fill="#2C2729"/>
+              <path d="M17 24.5C18.2 26 19.5 26 20 24.5C20.5 26 21.8 26 23 24.5" stroke="#2C2729" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="section-title">ABOUT</h2>
+            <p class="section-sub">らかも - Laacamo -</p>
+          </div>
+        </div>
+        <p style="font-size:14px; color:var(--text-muted); margin-bottom:10px;">
+          映像制作会社での経験をきっかけに、「もっと音楽に寄り添った映像を作りたい」と思いMV制作を中心に活動しています。2024年6月より本格的にご依頼受付を開始しました。
+        </p>
+        <p style="font-size:14px; color:var(--text-muted);">
+          一つひとつの作品に寄り添い、「世界観が伝わる映像」を大切に制作しています。イラストの発注段階からのご相談も大歓迎です！
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2 class="section-title" style="margin-bottom:14px;">FLOW</h2>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="step-num">1</div>
+            <div>
+              <strong>ご相談・お見積り（XのDM）</strong>
+              <p>楽曲・イメージ・ご希望納期をお知らせください。3日以内にお返事します。</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">2</div>
+            <div>
+              <strong>内容確定・お支払い</strong>
+              <p>詳細をすり合わせ後、お支払い（PayPay対応・ココナラ経由も可）をお願いしています。</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">3</div>
+            <div>
+              <strong>制作開始・ご確認・納品</strong>
+              <p>基本1週間前後で制作し、データをご確認いただいて納品完了となります。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <details>
+      <summary>ご依頼前の確認事項・素材のお願い <span>＋</span></summary>
+      <ul class="notes-list">
+        <li>制作実績はSNSやポートフォリオに掲載させていただく場合があります（非公開希望は事前にお知らせください）。また「Laacamo」のクレジット表記をお願いしています。</li>
+        <li>ダウンロード期限のある素材は、保存期限を最大日数に設定していただけると助かります。</li>
+        <li>イラストは4K程度のサイズがあり、頭や毛先・服の一部が切れていないと動きを付けやすくなります。</li>
+        <li>歌詞はコピー可能なテキストデータまたはPDFでお送りください（歌割がある場合はパート明記をお願いします）。</li>
+        <li>プロジェクトファイルの譲渡・納品物の著作権譲渡・着手後のキャンセルは原則お受けしておりません。</li>
+      </ul>
+    </details>
+  </section>
+
+  <section id="contact">
+    <div class="cta-box">
+      <h2>まずはお気軽にご相談ください</h2>
+      <p>「初めてのMVで何を用意すればいいか分からない」「この予算でどこまでできる？」といった段階からでも大歓迎です。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://x.com/Laacamo" target="_blank" rel="noopener">X（@Laacamo）へDMする</a>
+        <a class="btn btn-secondary" href="https://coconala.com/users/5345620" target="_blank" rel="noopener">ココナラから相談する</a>
+      </div>
+    </div>
+
+    <footer>
+      © Laacamo · MV &amp; Short Movie Creator
+    </footer>
+  </section>
+</main>
+
+<script>
+const buttons = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.work-card');
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    cards.forEach(card => {
+      const tags = (card.dataset.tags || '').split(' ');
+      if (filter === 'all' || tags.includes(filter)) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
